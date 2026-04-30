@@ -1,0 +1,55 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find:*)",
+      "Bash(grep:*)",
+      "Bash(cat:*)",
+      "Bash(ls:*)",
+      "Bash(mkdir:*)",
+      "Bash(cp:*)",
+      "Bash(mv:*)",
+      "Bash(pdftotext:*)",
+      "Bash(bash scripts/*)",
+      "WebFetch(domain:digitalidentity.co.jp)",
+      "WebFetch(domain:orchestra-hd.co.jp)"
+    ],
+    "deny": [
+      "Bash(rm -rf:*)",
+      "Bash(curl:*)"
+    ]
+  },
+  "model": "claude-sonnet-4-20250514",
+  "env": {
+    "KB_ROOT": "./company",
+    "COMPANY_NAME": "株式会社デジタルアイデンティティ",
+    "COMPANY_SHORT": "DI",
+    "PARENT_COMPANY": "株式会社Orchestra Holdings",
+    "PDF_SOURCE_DIR": ".",
+    "RCLONE_PATH": "C:/Users/hiroshi_takizawa/AppData/Local/Microsoft/WinGet/Packages/Rclone.Rclone_Microsoft.Winget.Source_8wekyb3d8bbwe/rclone-v1.73.5-windows-amd64/rclone.exe",
+    "DRIVE_FOLDER_ID": "0AL6NgDRvYrSeUk9PVA"
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/scripts/check-new-pdfs.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'INPUT=$(cat); ACTIVE=$(echo \"$INPUT\" | jq -r \".stop_hook_active\" 2>/dev/null); [ \"$ACTIVE\" = \"true\" ] && exit 0; echo \"$(date +\"%Y-%m-%d %H:%M\") session-end\" >> \"$CLAUDE_PROJECT_DIR/scripts/.session-log\" 2>/dev/null; exit 0'",
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
+}

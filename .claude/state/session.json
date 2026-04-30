@@ -1,0 +1,36 @@
+{
+  "changes_this_session": [],
+  "cwd": "/mnt/c/Users/hiroshi_takizawa/di-company-docs",
+  "event_seq": 20,
+  "fork_count": 0,
+  "git": {
+    "branch": "(no git)",
+    "last_commit": "none",
+    "uncommitted_changes": 0
+  },
+  "intent": "literal",
+  "last_event_id": "event-000020",
+  "last_message_hash": "78d0907a569b28ff",
+  "last_message_length": 1798,
+  "orchestration": {
+    "max_state_retries": 3,
+    "retry_backoff_seconds": 10
+  },
+  "parent_session_id": null,
+  "plans": {
+    "completed_tasks": 0,
+    "exists": false,
+    "last_modified": 0,
+    "pending_tasks": 0,
+    "todo_tasks": 0,
+    "wip_tasks": 0
+  },
+  "project_name": "di-company-docs",
+  "prompt_seq": 13,
+  "resume_token": "resume-1777507210979030531",
+  "session_id": "session-1777507210978997912",
+  "started_at": "2026-04-30T00:00:10Z",
+  "state": "initialized",
+  "state_version": 1,
+  "updated_at": "2026-04-30T00:24:03Z"
+}
